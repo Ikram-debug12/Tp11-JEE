@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administration</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; }
+        .container { width: 90%; max-width: 800px; margin: 60px auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 40px; border-top: 8px solid #1a237e; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 25px; }
+        h1 { color: #1a237e; margin: 0; font-size: 24px; }
+        .badge-admin { background: #1a237e; color: white; padding: 5px 15px; border-radius: 50px; font-size: 11px; font-weight: bold; }
+        .grid-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .card { background: #f8f9fa; padding: 20px; border-radius: 12px; border: 1px solid #e0e0e0; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: #1a237e; }
+        .actions { margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; display: flex; gap: 15px; }
+        .btn { text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-home { background: #e8eaf6; color: #1a237e; }
+        .btn-logout { background: #d32f2f; color: white; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-flex">
+        <h1>🛠️ Panel Administration</h1>
+        <span class="badge-admin">🔒 ACCÈS RESTREINT</span>
+    </div>
+
+    <p>Bonjour <strong>Admin</strong>, vous êtes connecté au système de gestion.</p>
+
+    <div class="grid-info">
+        <div class="card">
+            <h3>👤 Utilisateurs</h3>
+            <p>Gérez les comptes et les accès.</p>
+        </div>
+        <div class="card">
+            <h3>🛡️ Sécurité</h3>
+            <p>Logs et monitoring système.</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/home}" class="btn btn-home">🏠 Accueil</a>
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-logout">🚪 Déconnexion</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

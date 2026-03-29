@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Espace Utilisateur</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4fbf4; margin: 0; }
+        .container { width: 90%; max-width: 800px; margin: 60px auto; background: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 40px; border-top: 10px solid #27ae60; }
+        h1 { color: #27ae60; }
+        .badge { background: #27ae60; color: white; padding: 5px 15px; border-radius: 50px; font-size: 12px; }
+        .section { background: #f0fff0; border-left: 5px solid #27ae60; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        .actions { margin-top: 30px; display: flex; gap: 10px; }
+        .btn-logout { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>👤 Espace Utilisateur</h1>
+    <div class="badge">SESSION STANDARD</div>
+    <p>Bienvenue. Vous n'avez pas les droits d'administration, mais vous pouvez consulter vos données personnelles.</p>
+
+    <div class="section">
+        <h3>Mes services</h3>
+        <ul>
+            <li>Consulter mon profil</li>
+            <li>Modifier mes préférences</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-logout">Déconnexion</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
